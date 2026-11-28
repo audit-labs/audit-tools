@@ -5,6 +5,7 @@ on:
     paths:
       - '**.py'
       - 'pyproject.toml'
+      - 'ruff.toml'
       - '.github/workflows/ruff.yml'
 
 jobs:
