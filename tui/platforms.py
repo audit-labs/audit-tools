@@ -74,7 +74,9 @@ def _gitlab_output_dir(s: dict) -> str:
 
 def _gitlab_run(s: dict, output_dir, selected_keys, on_event):
     return gitlab_runner.run_audit(
-        gitlab_runner.GitLabTarget(group=s["group"], token=s["token"], base_url=s["base_url"]),
+        gitlab_runner.GitLabTarget(
+            group=s["group"], token=s["token"], base_url=s["base_url"]
+        ),
         output_dir=output_dir,
         selected_keys=selected_keys,
         on_event=on_event,
@@ -87,7 +89,9 @@ def _aws_output_dir(s: dict) -> str:
 
 def _aws_run(s: dict, output_dir, selected_keys, on_event):
     return aws_runner.run_audit(
-        aws_runner.AwsTarget(profile=s["profile"], region=s["region"], account=s["account"]),
+        aws_runner.AwsTarget(
+            profile=s["profile"], region=s["region"], account=s["account"]
+        ),
         output_dir=output_dir,
         selected_keys=selected_keys,
         on_event=on_event,

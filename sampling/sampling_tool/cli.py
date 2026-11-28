@@ -37,7 +37,9 @@ def build_parser() -> ArgumentParser:
     parser.add_argument("--input")
     parser.add_argument("--sheet")
     parser.add_argument("--id-column")
-    parser.add_argument("--method", choices=["random", "systematic", "stratified", "validate-only"])
+    parser.add_argument(
+        "--method", choices=["random", "systematic", "stratified", "validate-only"]
+    )
     parser.add_argument("--sample-size", type=int)
     parser.add_argument("--stratify-column")
     parser.add_argument("--strata-counts")
@@ -219,7 +221,9 @@ def run(options) -> Path:
                 sampled, options, random_seed, timestamp, options.stratify_column
             )
 
-        frames = RunFrames(validated, excluded_rows, duplicate_rows, sample, strata_rows)
+        frames = RunFrames(
+            validated, excluded_rows, duplicate_rows, sample, strata_rows
+        )
         _write_outputs(run_dir, options, frames, output_files)
         logger.log("final status: success")
         print("Audit sampling run completed.")
@@ -253,7 +257,9 @@ def run(options) -> Path:
             sample_size_actual=len(sample),
             random_seed=random_seed,
         )
-        write_csv(build_reconciliation(facts), run_dir / "population_reconciliation.csv")
+        write_csv(
+            build_reconciliation(facts), run_dir / "population_reconciliation.csv"
+        )
         _track(output_files, "population_reconciliation.csv")
         (run_dir / "methodology.txt").write_text(build_methodology(facts, strata_rows))
         _track(output_files, "methodology.txt")
@@ -311,7 +317,9 @@ def _write_outputs(
         write_csv(frames.duplicate_rows, run_dir / _DUPLICATE_IDS_CSV)
         _track(output_files, _DUPLICATE_IDS_CSV)
     if options.method == "stratified":
-        write_csv(build_strata_summary(frames.strata_rows), run_dir / "strata_summary.csv")
+        write_csv(
+            build_strata_summary(frames.strata_rows), run_dir / "strata_summary.csv"
+        )
         _track(output_files, "strata_summary.csv")
 
 

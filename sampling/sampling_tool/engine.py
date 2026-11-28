@@ -33,20 +33,26 @@ FREQUENCY_PRESETS = {
 
 
 def _rng(seed: int, stratum: str | None = None) -> random.Random:
-    return random.Random(f"audit-sample:{seed}" + ("" if stratum is None else f":{stratum}"))
+    return random.Random(
+        f"audit-sample:{seed}" + ("" if stratum is None else f":{stratum}")
+    )
 
 
 def select_random(population_size: int, sample_size: int, seed: int) -> list[int]:
     """Positions of a simple random sample without replacement, in selection order."""
     if not 0 < sample_size <= population_size:
-        raise ValueError(f"sample size {sample_size} must be between 1 and the population size {population_size}")
+        raise ValueError(
+            f"sample size {sample_size} must be between 1 and the population size {population_size}"
+        )
     return _rng(seed).sample(range(population_size), sample_size)
 
 
 def select_systematic(population_size: int, sample_size: int, seed: int) -> list[int]:
     """Every k-th position (k = population / sample, fractional) from a random start."""
     if not 0 < sample_size <= population_size:
-        raise ValueError(f"sample size {sample_size} must be between 1 and the population size {population_size}")
+        raise ValueError(
+            f"sample size {sample_size} must be between 1 and the population size {population_size}"
+        )
     interval = population_size / sample_size
     start = _rng(seed).random() * interval
     return [int(start + i * interval) for i in range(sample_size)]
@@ -63,7 +69,9 @@ def select_stratified(
         pool = [i for i, s in enumerate(strata) if s == stratum]
         actual = min(requested, len(pool))
         if actual < requested and not allow_shortfall:
-            raise ValueError(f"Stratum '{stratum}' has {len(pool)} rows; requested {requested}.")
+            raise ValueError(
+                f"Stratum '{stratum}' has {len(pool)} rows; requested {requested}."
+            )
         chosen.extend(_rng(seed, stratum).sample(pool, actual) if actual else [])
         summary.append(
             {
@@ -81,14 +89,20 @@ def _binomial_cdf(k: int, n: int, p: float) -> float:
     return sum(math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k + 1))
 
 
-def attribute_sample_size(risk: float, tolerable_rate: float, expected_rate: float = 0.0) -> dict:
+def attribute_sample_size(
+    risk: float, tolerable_rate: float, expected_rate: float = 0.0
+) -> dict:
     """Smallest n whose upper deviation limit, with n × expected rate (rounded up) deviations, is within tolerance.
 
     `risk` is the risk of overreliance (0.05 for 95% confidence). Large-population
     (binomial) sizes, as in the AICPA tables.
     """
-    if not (0 < risk < 1 and 0 < tolerable_rate < 1 and 0 <= expected_rate < tolerable_rate):
-        raise ValueError("need 0 < risk < 1, 0 < tolerable rate < 1, and 0 <= expected rate < tolerable rate")
+    if not (
+        0 < risk < 1 and 0 < tolerable_rate < 1 and 0 <= expected_rate < tolerable_rate
+    ):
+        raise ValueError(
+            "need 0 < risk < 1, 0 < tolerable rate < 1, and 0 <= expected rate < tolerable rate"
+        )
     for n in range(1, 5001):
         k = math.ceil(n * expected_rate - 1e-12)
         if _binomial_cdf(k, n, tolerable_rate) <= risk:
@@ -112,7 +126,9 @@ def upper_deviation_limit(sample_size: int, deviations: int, risk: float) -> flo
     return float(Decimal(hi * 100).quantize(Decimal("0.1"), rounding=ROUND_CEILING))
 
 
-def evaluate_attribute_sample(sample_size: int, deviations: int, risk: float, tolerable_rate: float) -> dict:
+def evaluate_attribute_sample(
+    sample_size: int, deviations: int, risk: float, tolerable_rate: float
+) -> dict:
     udl = upper_deviation_limit(sample_size, deviations, risk)
     return {
         "sample_size": sample_size,

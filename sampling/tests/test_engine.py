@@ -35,22 +35,48 @@ def test_upper_deviation_limits_match_the_aicpa_tables(risk, table):
 @pytest.mark.parametrize(
     "risk,tolerable,expected,size",
     [
-        (0.05, 0.05, 0.0, 59), (0.05, 0.05, 0.0025, 93), (0.05, 0.05, 0.01, 93), (0.05, 0.05, 0.0125, 124),
-        (0.05, 0.05, 0.0175, 153), (0.05, 0.05, 0.02, 181), (0.05, 0.10, 0.0, 29), (0.05, 0.06, 0.0, 49),
-        (0.05, 0.07, 0.0, 42), (0.05, 0.08, 0.0, 36), (0.05, 0.09, 0.0, 32), (0.05, 0.15, 0.0, 19),
-        (0.05, 0.20, 0.0, 14), (0.10, 0.05, 0.0, 45), (0.10, 0.10, 0.0, 22),
+        (0.05, 0.05, 0.0, 59),
+        (0.05, 0.05, 0.0025, 93),
+        (0.05, 0.05, 0.01, 93),
+        (0.05, 0.05, 0.0125, 124),
+        (0.05, 0.05, 0.0175, 153),
+        (0.05, 0.05, 0.02, 181),
+        (0.05, 0.10, 0.0, 29),
+        (0.05, 0.06, 0.0, 49),
+        (0.05, 0.07, 0.0, 42),
+        (0.05, 0.08, 0.0, 36),
+        (0.05, 0.09, 0.0, 32),
+        (0.05, 0.15, 0.0, 19),
+        (0.05, 0.20, 0.0, 14),
+        (0.10, 0.05, 0.0, 45),
+        (0.10, 0.10, 0.0, 22),
     ],
 )
 def test_sample_sizes_match_the_aicpa_tables(risk, tolerable, expected, size):
-    assert engine.attribute_sample_size(risk, tolerable, expected)["sample_size"] == size
+    assert (
+        engine.attribute_sample_size(risk, tolerable, expected)["sample_size"] == size
+    )
 
 
 def test_selections_are_fixed_for_a_seed():
     # Pinned so any change to the algorithm is visible; v2 selections must never drift.
     assert engine.select_random(100, 5, 20260707) == [56, 23, 65, 64, 59]
     assert sorted(engine.select_random(10, 10, 1)) == list(range(10))
-    assert engine.select_systematic(100, 10, 7) == [8, 18, 28, 38, 48, 58, 68, 78, 88, 98]
-    chosen, summary = engine.select_stratified(["a", "b", "a", "b", "a"], {"b": 1, "a": 2}, 3)
+    assert engine.select_systematic(100, 10, 7) == [
+        8,
+        18,
+        28,
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+    ]
+    chosen, summary = engine.select_stratified(
+        ["a", "b", "a", "b", "a"], {"b": 1, "a": 2}, 3
+    )
     assert chosen == [2, 0, 1] and [s["Stratum"] for s in summary] == ["a", "b"]
     with pytest.raises(ValueError, match="requested 3"):
         engine.select_stratified(["a"], {"a": 3}, 1)
@@ -59,4 +85,7 @@ def test_selections_are_fixed_for_a_seed():
 def test_evaluation():
     res = engine.evaluate_attribute_sample(60, 0, 0.05, 0.05)
     assert res["upper_deviation_limit_pct"] == 4.9 and res["supports_reliance"] is True
-    assert engine.evaluate_attribute_sample(60, 2, 0.05, 0.05)["supports_reliance"] is False
+    assert (
+        engine.evaluate_attribute_sample(60, 2, 0.05, 0.05)["supports_reliance"]
+        is False
+    )

@@ -108,7 +108,9 @@ def stratified_sample(
 ) -> tuple[pd.DataFrame, list[dict[str, object]]]:
     strata = population[stratify_column].astype(str).tolist()
     try:
-        positions, summary = engine.select_stratified(strata, counts, seed, allow_shortfall)
+        positions, summary = engine.select_stratified(
+            strata, counts, seed, allow_shortfall
+        )
     except ValueError as exc:
         raise AuditSamplingError(f"{exc} Use --allow-shortfall to continue.") from exc
     return population.iloc[positions], summary
