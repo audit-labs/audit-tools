@@ -10,5 +10,9 @@
 #            folder names, where the local date is the intended value.
 #   S112   - try/except/continue is used to skip resources that are unavailable
 #            during collection (e.g. a repo without the requested branch).
+#
+# build/ holds the copies pip leaves behind after installing the package.
+extend-exclude = ["build"]
+
 [lint]
 ignore = ["BLE001", "DTZ011", "S112"]

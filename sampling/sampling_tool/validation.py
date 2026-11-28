@@ -33,7 +33,9 @@ def validate_and_prepare(population: pd.DataFrame, options) -> ValidationResult:
     excluded_parts: list[pd.DataFrame] = []
     working = population.copy()
 
-    effective_id_column, id_column_omitted = _resolve_id_column(working, options, warnings)
+    effective_id_column, id_column_omitted = _resolve_id_column(
+        working, options, warnings
+    )
     if options.stratify_column and options.stratify_column not in working.columns:
         raise AuditSamplingError(
             f"Stratification column not found: {options.stratify_column}"
@@ -67,7 +69,9 @@ def validate_and_prepare(population: pd.DataFrame, options) -> ValidationResult:
     )
 
 
-def _resolve_id_column(working: pd.DataFrame, options, warnings: list[str]) -> tuple[str, bool]:
+def _resolve_id_column(
+    working: pd.DataFrame, options, warnings: list[str]
+) -> tuple[str, bool]:
     """The ID column to use, generating _audit_row_id when none was given."""
     if options.id_column:
         if options.id_column not in working.columns:
@@ -92,9 +96,7 @@ def _handle_blank_ids(working, id_column, options, warnings, excluded_parts):
         excluded_parts.append(excluded)
         working = working.loc[~id_blank_mask].copy()
     else:
-        warnings.append(
-            f"{blank_id_count} row(s) have blank IDs and were retained."
-        )
+        warnings.append(f"{blank_id_count} row(s) have blank IDs and were retained.")
     return working, blank_id_count
 
 
@@ -107,8 +109,7 @@ def _handle_duplicate_ids(working, id_column, options, warnings, excluded_parts)
         return working, duplicate_rows
     if options.dedupe_id == "fail":
         raise AuditSamplingError(
-            f"Duplicate IDs found in '{id_column}'. "
-            "See duplicate_ids.csv.",
+            f"Duplicate IDs found in '{id_column}'. See duplicate_ids.csv.",
             duplicate_rows=duplicate_rows,
         )
     keep = "first" if options.dedupe_id == "first" else "last"
@@ -118,9 +119,7 @@ def _handle_duplicate_ids(working, id_column, options, warnings, excluded_parts)
     excluded = working.loc[drop_mask].copy()
     excluded["_exclusion_reason"] = f"Duplicate ID removed by dedupe={keep}"
     excluded_parts.append(excluded)
-    warnings.append(
-        f"{len(excluded)} duplicate ID row(s) removed using dedupe={keep}."
-    )
+    warnings.append(f"{len(excluded)} duplicate ID row(s) removed using dedupe={keep}.")
     return working.loc[~drop_mask].copy(), duplicate_rows
 
 
