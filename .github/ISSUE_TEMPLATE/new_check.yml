@@ -1,0 +1,23 @@
+name: New check or procedure
+description: Propose a new audit check, query, or platform.
+labels: [enhancement]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: e.g. GitHub, AWS, PostgreSQL, Windows
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence to collect
+      description: What the check should report and which control or test it supports.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Data source
+      description: API endpoint, system view, or command that provides the data, and the permissions it needs.

@@ -1,0 +1,36 @@
+name: Bug report
+description: A script, collector, or the TUI does not work as expected.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Script path or module, e.g. applications/github/audit.py, audit-tui, audit-sample
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Include the command you ran and the full error output. Remove tokens, account IDs, and other sensitive values.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and target platform/edition (e.g. GitHub Enterprise Cloud, self-hosted GitLab 17.x)
