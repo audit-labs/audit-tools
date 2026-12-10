@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16181d"/>
+      <stop offset="1" stop-color="#0d0e11"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#0178d4"/>
+
+  <g font-family="SF Mono, Menlo, Consolas, monospace">
+    <text x="96" y="150" font-size="22" fill="#6b7686">audit-labs /</text>
+    <text x="96" y="240" font-size="96" font-weight="700" fill="#f2f4f7">audit<tspan fill="#0178d4">-</tspan>tools</text>
+    <text x="98" y="300" font-size="28" fill="#9aa4b2">IT audit evidence, collected by script.</text>
+  </g>
+
+  <g transform="translate(96 370)" font-family="SF Mono, Menlo, Consolas, monospace" font-size="22">
+    <rect width="1088" height="190" rx="14" fill="#121212" stroke="#2a2f37"/>
+    <text x="32" y="56" fill="#e6e6e6"><tspan fill="#8ae234">✓</tspan> Branch protections <tspan fill="#6b7686">— 8 rows</tspan></text>
+    <text x="32" y="96" fill="#e6e6e6"><tspan fill="#8ae234">✓</tspan> IAM users <tspan fill="#6b7686">— 42 rows</tspan></text>
+    <text x="32" y="136" fill="#e6e6e6"><tspan fill="#8ae234">✓</tspan> Audit events <tspan fill="#6b7686">— 311 rows</tspan></text>
+    <text x="560" y="56" fill="#9aa4b2">GitHub · GitLab · AWS</text>
+    <text x="560" y="96" fill="#9aa4b2">MySQL · Postgres · Oracle · Mongo</text>
+    <text x="560" y="136" fill="#9aa4b2">Linux · Attribute sampling</text>
+  </g>
+</svg>

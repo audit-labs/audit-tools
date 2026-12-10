@@ -6,6 +6,16 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Tests workflow running pytest on Python 3.10–3.13.
+- `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates.
+- README banner, social preview image (`docs/brand/`), and TUI demo recording (`docs/demo/`).
+
+### Changed
+
+- README converted from Org to Markdown; package metadata now uses `README.md`.
+
 ## [1.1.0] - 2026-10-29
 
 ### Added
