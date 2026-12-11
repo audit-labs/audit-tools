@@ -9,7 +9,6 @@ description = "Scripts for programmatically gathering IT audit evidence from clo
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"
-authors = [{ name = "Christian Cleberg", email = "hello@cleberg.net" }]
 keywords = ["audit", "compliance", "evidence", "ITGC", "SOC2", "ISO27001"]
 
 # The core is deliberately empty: many collectors are shell scripts or use only
